@@ -306,7 +306,15 @@ async function load(){
     if (!cached || JSON.stringify(cached) !== fresh) render(data.groups);
     try { localStorage.setItem(CACHE_KEY, fresh); } catch {}
   } catch (e) {
-    if (!cached?.groups) showStatus("Impossible de charger le menu. Vérifiez votre connexion.", true);
+    if (cached?.groups) return;
+    // API unreachable and nothing cached: use the menu bundled with the site
+    try {
+      const r = await fetch("/menu-data.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      render((await r.json()).groups);
+    } catch {
+      showStatus("Impossible de charger le menu. Vérifiez votre connexion.", true);
+    }
   }
 }
 

@@ -19,4 +19,12 @@ CATEGORIES.forEach(c => c.items.forEach(([name, price, desc, tag], i) => {
 }));
 sql += rows.join(",\n") + "\n) as v(category_id, name, price, description, tag, position)\nwhere not exists (select 1 from public.menu_items);\n\ncommit;\n";
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), sql);
+
+// Same data in the /api/menu shape: the public page falls back to it when the API is unreachable.
+const fallback = { groups: GROUPS.map(g => ({ id: g.id, title: g.title, title_ar: g.title_ar,
+  categories: CATEGORIES.filter(c => c.group_id === g.id).map(c => ({ id: c.id, title: c.title, chip: c.chip, title_ar: c.title_ar,
+    style: c.style || "list", note: c.note || null,
+    items: c.items.map(([name, price = null, description = null, tag = null]) => ({ name, price, description, tag })) })) })) };
+writeFileSync(new URL("../public/menu-data.json", import.meta.url), JSON.stringify(fallback));
+console.log("public/menu-data.json written");
 console.log(`seed.sql written: ${GROUPS.length} groups, ${CATEGORIES.length} categories, ${rows.length} items`);
