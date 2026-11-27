@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rawaq · Espace propriétaire</title>
+<meta name="theme-color" content="#0d0b09">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/logo-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b09; --surface:#18140f; --surface-2:#211b15; --surface-3:#2a231b;
+    --line:rgba(255,236,200,.08); --line-2:rgba(255,236,200,.16);
+    --text:#f5ede1; --text-2:#cfc3b0; --muted:#8f8473;
+    --gold:#d6b064; --gold-2:#ecd08f; --gold-soft:rgba(214,176,100,.14);
+    --ok:#7fc98f; --danger:#e57373;
+    --sans:"Manrope", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100svh}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* login */
+  .login{min-height:100svh;display:grid;place-items:center;padding:24px}
+  .login form{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 22px;text-align:center}
+  .login img{width:84px;margin:0 auto 14px}
+  .login h1{font-family:"Cormorant Garamond",serif;font-size:1.9rem;line-height:1.1}
+  .login p{color:var(--muted);font-size:.88rem;margin:6px 0 20px}
+  .field{display:block;text-align:left;margin-bottom:12px}
+  .field span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .input{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);outline:0;font-size:16px}
+  .input:focus{border-color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:0;font-weight:700;font-size:.92rem}
+  .btn--gold{background:var(--gold);color:#17120b}
+  .btn--gold:disabled{opacity:.45;cursor:default}
+  .btn--ghost{background:var(--surface-2);border:1px solid var(--line-2)}
+  .btn--danger{background:transparent;color:var(--danger);border:1px solid rgba(229,115,115,.35)}
+  .btn--block{width:100%}
+  .err{color:var(--danger);font-size:.86rem;min-height:1.3em;margin-top:10px}
+
+  /* app */
+  .top{position:sticky;top:0;z-index:20;background:rgba(13,11,9,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top__row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+  .top__row img{width:34px}
+  .top__title{flex:1;min-width:0}
+  .top__title strong{display:block;font-size:1rem}
+  .top__title small{color:var(--muted);font-size:.75rem}
+  .top a.btn,.top button.btn{height:38px;padding:0 12px;font-size:.8rem;text-decoration:none}
+  .cats{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:none;border:1px solid var(--line-2);background:transparent;padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--text-2);white-space:nowrap}
+  .cat.is-active{background:var(--gold);color:#17120b;border-color:var(--gold)}
+  .cat b{font-weight:800;opacity:.6;margin-left:4px}
+
+  main{max-width:860px;margin:0 auto;padding:16px 16px 120px}
+  .tools{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+  .tools .input{height:44px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 2px 12px}
+  .head h2{font-size:1.3rem;font-weight:800}
+  .head span{font-family:"Noto Kufi Arabic",sans-serif;color:var(--gold);font-size:.85rem}
+  .hint{color:var(--muted);font-size:.8rem;margin:-4px 2px 14px}
+
+  .list{display:grid;gap:10px}
+  .it{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;transition:border-color .2s,opacity .2s}
+  .it.dirty{border-color:rgba(214,176,100,.55)}
+  .it.off{opacity:.62}
+  .it__row{display:flex;gap:8px;align-items:center}
+  .it__row + .it__row{margin-top:8px}
+  .it .input{height:44px;font-size:16px}
+  .it .name{font-weight:700}
+  .price{position:relative;flex:0 0 132px}
+  .price .input{padding-right:42px;text-align:right;font-weight:800;color:var(--gold-2)}
+  .price em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.75rem;font-weight:700;color:var(--muted)}
+  textarea.input{height:auto;min-height:44px;padding:11px 14px;resize:vertical;line-height:1.4}
+  .it__foot{display:flex;align-items:center;gap:6px;margin-top:10px}
+  .it__foot .spacer{flex:1}
+  .sq{width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);display:grid;place-items:center}
+  .sq:disabled{opacity:.3;cursor:default}
+  .sq svg{width:17px;height:17px}
+  .it__foot .btn{height:38px;padding:0 14px;font-size:.82rem}
+  .cat-label{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--muted);flex:none;user-select:none}
+  .switch input{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:999px;background:var(--surface-3);position:relative;cursor:pointer;transition:background .2s;border:1px solid var(--line-2)}
+  .switch input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#bdb3a2;transition:transform .2s,background .2s}
+  .switch input:checked{background:rgba(127,201,143,.3)}
+  .switch input:checked::after{transform:translateX(18px);background:var(--ok)}
+
+  .add{margin-top:16px;background:transparent;border:1.5px dashed var(--line-2);border-radius:18px;padding:14px}
+  .add h3{font-size:.9rem;margin-bottom:10px}
+
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;background:#2b241b;border:1px solid var(--line-2);
+    padding:12px 18px;border-radius:14px;font-size:.88rem;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .3s,visibility .3s;max-width:calc(100% - 32px);visibility:hidden}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
+  .toast.ok{border-color:rgba(127,201,143,.5)}
+  .toast.bad{border-color:rgba(229,115,115,.6)}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .loading{text-align:center;color:var(--muted);padding:60px 10px}
+</style>
+</head>
+<body>
+
+<section class="login" id="loginView" hidden>
+  <form id="loginForm" autocomplete="on">
+    <img src="/assets/logo-gold.png" alt="Rawaq">
+    <h1>Espace propriétaire</h1>
+    <p>Modifiez les produits et les prix du menu.</p>
+    <label class="field"><span>Mot de passe</span>
+      <input class="input" id="password" type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn btn--gold btn--block" id="loginBtn" type="submit">Se connecter</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <header class="top">
+    <div class="top__row">
+      <img src="/assets/logo-gold.png" alt="">
+      <div class="top__title"><strong>Gérer le menu</strong><small id="summary"></small></div>
+      <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">Voir le menu</a>
+      <button class="btn btn--ghost" id="logout" type="button">Sortir</button>
+    </div>
+    <nav class="cats" id="cats" aria-label="Catégories"></nav>
+  </header>
+  <main>
+    <div class="tools">
+      <input class="input" id="filter" type="search" placeholder="Chercher un produit dans tout le menu…" aria-label="Chercher un produit">
+    </div>
+    <div id="content"><div class="loading">Chargement…</div></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const ICON = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>'
+};
+
+let state = { categories: [], items: [], current: null };
+
+/* ---------- api ---------- */
+async function api(path, { method = "GET", body } = {}){
+  const r = await fetch(path, {
+    method, credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-Rawaq": "1" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (r.status === 401 && path !== "/api/admin/login"){ showLogin("Session expirée, reconnectez-vous."); throw new Error("401"); }
+  if (!r.ok) throw new Error(data.error || "Erreur, réessayez.");
+  return data;
+}
+
+let toastTimer;
+function toast(msg, kind = "ok"){
+  const t = $("toast"); t.textContent = msg; t.className = `toast show ${kind}`;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = "toast", 2600);
+}
+
+/* ---------- login ---------- */
+function showLogin(msg = ""){
+  $("appView").hidden = true; $("loginView").hidden = false;
+  $("loginErr").textContent = msg; $("password").value = ""; $("password").focus();
+}
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("loginBtn"); btn.disabled = true; btn.textContent = "Connexion…"; $("loginErr").textContent = "";
+  try {
+    await api("/api/admin/login", { method: "POST", body: { password: $("password").value } });
+    $("password").value = "";
+    await openApp();
+  } catch (err) {
+    $("loginErr").textContent = err.message === "401" ? "" : err.message;
+  } finally { btn.disabled = false; btn.textContent = "Se connecter"; }
+});
+$("logout").addEventListener("click", async () => {
+  if (hasDirty() && !confirm("Des modifications ne sont pas enregistrées. Sortir quand même ?")) return;
+  try { await api("/api/admin/logout", { method: "POST" }); } catch {}
+  showLogin();
+});
+
+/* ---------- app ---------- */
+async function openApp(){
+  $("loginView").hidden = true; $("appView").hidden = false;
+  const data = await api("/api/admin/items");
+  state.categories = data.categories; state.items = data.items;
+  if (!state.current || !state.categories.some(c => c.id === state.current)) state.current = state.categories[0]?.id;
+  renderCats(); renderContent();
+}
+
+const itemsOf = catId => state.items.filter(i => i.category_id === catId).sort((a, b) => a.position - b.position || a.name.localeCompare(b.name));
+const catOf = id => state.categories.find(c => c.id === id);
+
+function renderCats(){
+  $("cats").innerHTML = state.categories.map(c =>
+    `<button class="cat${c.id === state.current ? " is-active" : ""}" type="button" data-cat="${esc(c.id)}">${esc(c.chip || c.title)}<b>${itemsOf(c.id).length}</b></button>`).join("");
+  const hidden = state.items.filter(i => !i.available).length;
+  $("summary").textContent = `${state.items.length} produits${hidden ? ` · ${hidden} masqué${hidden > 1 ? "s" : ""}` : ""}`;
+  $("cats").querySelector(".is-active")?.scrollIntoView({ inline: "center", block: "nearest" });
+}
+
+function itemCard(it, { showCat = false, first = false, last = false } = {}){
+  const cat = catOf(it.category_id);
+  const pills = cat?.style === "pills";
+  return `<div class="it${it.available ? "" : " off"}" data-id="${esc(it.id)}">
+    ${showCat ? `<div class="cat-label">${esc(cat?.title || "")}</div>` : ""}
+    <div class="it__row">
+      <input class="input name" data-f="name" value="${esc(it.name)}" maxlength="80" aria-label="Nom du produit">
+      <label class="switch" title="Afficher sur le menu"><input type="checkbox" data-f="available" ${it.available ? "checked" : ""} aria-label="Disponible"><span class="sw-label">${it.available ? "Visible" : "Masqué"}</span></label>
+    </div>
+    ${pills ? "" : `<div class="it__row">
+      <div class="price"><input class="input" data-f="price" inputmode="numeric" pattern="[0-9 ]*" value="${it.price ?? ""}" aria-label="Prix en DA"><em>DA</em></div>
+      <input class="input" data-f="tag" value="${esc(it.tag || "")}" maxlength="20" placeholder="Badge (ex. Nouveau)" aria-label="Badge">
+    </div>
+    <div class="it__row"><textarea class="input" data-f="description" rows="1" maxlength="200" placeholder="Description (optionnel)" aria-label="Description">${esc(it.description || "")}</textarea></div>`}
+    <div class="it__foot">
+      ${showCat ? "" : `<button class="sq" type="button" data-act="up" ${first ? "disabled" : ""} aria-label="Monter">${ICON.up}</button>
+      <button class="sq" type="button" data-act="down" ${last ? "disabled" : ""} aria-label="Descendre">${ICON.down}</button>`}
+      <span class="spacer"></span>
+      <button class="btn btn--danger" type="button" data-act="delete">Supprimer</button>
+      <button class="btn btn--gold" type="button" data-act="save" disabled>Enregistrer</button>
+    </div>
+  </div>`;
+}
+
+function renderContent(){
+  const term = norm($("filter").value.trim());
+  if (term){
+    const hits = state.items.filter(i => norm(`${i.name} ${i.description || ""} ${catOf(i.category_id)?.title || ""}`).includes(term));
+    $("content").innerHTML = `<div class="head"><h2>Résultats</h2></div>` +
+      (hits.length ? `<div class="list">${hits.map(i => itemCard(i, { showCat: true })).join("")}</div>` : `<div class="empty">Aucun produit trouvé.</div>`);
+    fitTextareas();
+    return;
+  }
+  const cat = catOf(state.current);
+  if (!cat){ $("content").innerHTML = `<div class="empty">Aucune catégorie.</div>`; return; }
+  const items = itemsOf(cat.id);
+  const pills = cat.style === "pills";
+  $("content").innerHTML = `
+    <div class="head"><h2>${esc(cat.title)}</h2><span lang="ar">${esc(cat.title_ar || "")}</span></div>
+    <p class="hint">Modifiez puis touchez « Enregistrer ». Le bouton Visible/Masqué agit tout de suite. Le menu se met à jour en quelques secondes.</p>
+    <div class="list">${items.length ? items.map((it, i) => itemCard(it, { first: i === 0, last: i === items.length - 1 })).join("") : `<div class="empty">Aucun produit dans cette catégorie.</div>`}</div>
+    <form class="add" id="addForm">
+      <h3>Ajouter un produit</h3>
+      <div class="it__row"><input class="input" name="name" maxlength="80" placeholder="Nom du produit" required aria-label="Nom du nouveau produit"></div>
+      ${pills ? "" : `<div class="it__row">
+        <div class="price"><input class="input" name="price" inputmode="numeric" pattern="[0-9 ]*" placeholder="Prix" required aria-label="Prix du nouveau produit"><em>DA</em></div>
+        <input class="input" name="description" maxlength="200" placeholder="Description (optionnel)" aria-label="Description du nouveau produit">
+      </div>`}
+      <div class="it__foot"><span class="spacer"></span><button class="btn btn--gold" type="submit">Ajouter</button></div>
+    </form>`;
+  $("addForm").addEventListener("submit", addItem);
+  fitTextareas();
+}
+function fitTextareas(){
+  document.querySelectorAll("#content textarea").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; });
+}
+
+/* ---------- editing ---------- */
+const hasDirty = () => !!document.querySelector(".it.dirty");
+function readCard(card){
+  const it = state.items.find(i => i.id === card.dataset.id);
+  const changes = {};
+  card.querySelectorAll("[data-f]").forEach(el => {
+    const f = el.dataset.f;
+    if (f === "available") return;
+    let v = el.value.trim();
+    if (f === "price"){ v = v.replace(/\s/g, ""); v = v === "" ? null : Number(v); }
+    else if (f !== "name") v = v === "" ? null : v;
+    if ((it[f] ?? null) !== v) changes[f] = v;
+  });
+  return { it, changes };
+}
+
+$("content").addEventListener("input", e => {
+  const card = e.target.closest(".it"); if (!card || e.target.dataset.f === "available") return;
+  if (e.target.tagName === "TEXTAREA"){ e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 2 + "px"; }
+  const { changes } = readCard(card);
+  const dirty = Object.keys(changes).length > 0;
+  card.classList.toggle("dirty", dirty);
+  card.querySelector('[data-act="save"]').disabled = !dirty;
+});
+
+$("content").addEventListener("change", async e => {
+  if (e.target.dataset.f !== "available") return;
+  const card = e.target.closest(".it"); const id = card.dataset.id; const on = e.target.checked;
+  card.querySelector(".sw-label").textContent = on ? "Visible" : "Masqué";
+  card.classList.toggle("off", !on);
+  try {
+    const { item } = await api(`/api/admin/items?id=${encodeURIComponent(id)}`, { method: "PATCH", body: { available: on } });
+    Object.assign(state.items.find(i => i.id === id), item);
+    renderCats();
+    toast(on ? "Produit visible sur le menu" : "Produit masqué du menu");
+  } catch (err) {
+    e.target.checked = !on; card.classList.toggle("off", on); card.querySelector(".sw-label").textContent = !on ? "Visible" : "Masqué";
+    if (err.message !== "401") toast(err.message, "bad");
+  }
+});
+
+$("content").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches(".it input[data-f]")){ e.preventDefault(); e.target.closest(".it").querySelector('[data-act="save"]').click(); }
+});
+
+$("content").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const card = btn.closest(".it"); const id = card.dataset.id;
+  const act = btn.dataset.act;
+
+  if (act === "save"){
+    const { changes } = readCard(card);
+    if (!Object.keys(changes).length) return;
+    if ("price" in changes && changes.price !== null && !Number.isInteger(changes.price)){ toast("Le prix doit être un nombre entier (ex. 650)", "bad"); return; }
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const { item } = await api(`/api/admin/items?id=${encodeURIComponent(id)}`, { method: "PATCH", body: changes });
+      Object.assign(state.items.find(i => i.id === id), item);
+      card.classList.remove("dirty");
+      toast("Enregistré ✓");
+    } catch (err) { if (err.message !== "401"){ toast(err.message, "bad"); btn.disabled = false; } }
+    finally { btn.textContent = "Enregistrer"; }
+  }
+
+  if (act === "delete"){
+    const it = state.items.find(i => i.id === id);
+    if (!confirm(`Supprimer « ${it.name} » du menu ?\nAstuce : « Masqué » le cache sans le supprimer.`)) return;
+    try {
+      await api(`/api/admin/items?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      state.items = state.items.filter(i => i.id !== id);
+      renderCats(); renderContent();
+      toast("Produit supprimé");
+    } catch (err) { if (err.message !== "401") toast(err.message, "bad"); }
+  }
+
+  if (act === "up" || act === "down"){
+    if (hasDirty()){ toast("Enregistrez d'abord vos modifications", "bad"); return; }
+    const list = itemsOf(state.current);
+    const i = list.findIndex(x => x.id === id), j = act === "up" ? i - 1 : i + 1;
+    if (j < 0 || j >= list.length) return;
+    // normalise positions to 0..n-1, then swap the two neighbours
+    const order = list.map(x => x.id); [order[i], order[j]] = [order[j], order[i]];
+    const updates = order.map((xid, pos) => ({ xid, pos })).filter(({ xid, pos }) => state.items.find(x => x.id === xid).position !== pos);
+    try {
+      for (const { xid, pos } of updates){
+        const { item } = await api(`/api/admin/items?id=${encodeURIComponent(xid)}`, { method: "PATCH", body: { position: pos } });
+        Object.assign(state.items.find(x => x.id === xid), item);
+      }
+      renderContent();
+    } catch (err) { if (err.message !== "401") toast(err.message, "bad"); }
+  }
+});
+
+async function addItem(e){
+  e.preventDefault();
+  const f = e.target; const btn = f.querySelector("button[type=submit]");
+  const body = { category_id: state.current, name: f.name.value };
+  if (f.price){
+    const p = f.price.value.replace(/\s/g, "");
+    if (!/^\d+$/.test(p)){ toast("Le prix doit être un nombre entier (ex. 650)", "bad"); return; }
+    body.price = Number(p);
+    body.description = f.description.value;
+  }
+  btn.disabled = true;
+  try {
+    const { item } = await api("/api/admin/items", { method: "POST", body });
+    state.items.push(item);
+    renderCats(); renderContent();
+    toast("Produit ajouté ✓");
+    document.querySelector(`.it[data-id="${CSS.escape(item.id)}"]`)?.scrollIntoView({ block: "center" });
+  } catch (err) { if (err.message !== "401") toast(err.message, "bad"); }
+  finally { btn.disabled = false; }
+}
+
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest(".cat"); if (!b) return;
+  if (hasDirty() && !confirm("Des modifications ne sont pas enregistrées. Changer de catégorie quand même ?")) return;
+  state.current = b.dataset.cat; $("filter").value = "";
+  renderCats(); renderContent(); window.scrollTo({ top: 0 });
+});
+let lastFilter = "";
+$("filter").addEventListener("input", () => {
+  if (hasDirty()){ $("filter").value = lastFilter; toast("Enregistrez d'abord vos modifications", "bad"); return; }
+  lastFilter = $("filter").value;
+  renderContent();
+});
+addEventListener("beforeunload", e => { if (hasDirty()){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- start ---------- */
+(async () => {
+  try {
+    const { authed } = await api("/api/admin/session");
+    if (authed) await openApp(); else showLogin();
+  } catch (err) {
+    if (err.message !== "401") { showLogin(); $("loginErr").textContent = "Serveur injoignable. Réessayez plus tard."; }
+  }
+})();
+</script>
+</body>
+</html>

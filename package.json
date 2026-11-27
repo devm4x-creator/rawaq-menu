@@ -1,0 +1,12 @@
+{
+  "name": "rawaq-menu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Menu digital de Rawaq (Oran) avec espace propriétaire. Site statique + fonctions Vercel + Supabase.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "seed:sql": "node scripts/build-seed.mjs"
+  }
+}
